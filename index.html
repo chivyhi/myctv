@@ -14,7 +14,6 @@
       --red-soft: rgba(239, 68, 68, 0.16);
       --blue: #2563eb;
       --green: #16a34a;
-      --teal: #14b8a6;
       --amber: #f59e0b;
       --text: #f3f4f6;
       --muted: #9ca3af;
@@ -23,10 +22,7 @@
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px 12px 64px; }
     .container { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .container.admin-wide { max-width: 1080px; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 4px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px; }
     .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .notice { background: rgba(120, 53, 15, 0.34); border: 1px solid rgba(245, 158, 11, 0.55); }
@@ -71,9 +67,7 @@
     .stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
     .stat-val { font-size: 1.25rem; font-weight: 800; color: #2dd4bf; }
     .stat-val.amber { color: #fbbf24; }
-    .subtabs {
-      display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); padding-bottom: 6px;
-    }
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
     .subtab {
       background: transparent; color: var(--muted); border: none; border-bottom: 2px solid transparent;
       padding: 8px 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
@@ -96,9 +90,7 @@
     .qty-input { flex: 1; text-align: center; margin-bottom: 0; font-weight: 800; }
     .pay-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.92rem; }
     .pay-line strong { color: #38bdf8; font-size: 1.05rem; }
-    .ctv-card {
-      background: rgba(120, 53, 15, 0.25); border: 1px solid rgba(245, 158, 11, 0.65); border-radius: 14px; padding: 14px;
-    }
+    .ctv-card { background: rgba(120, 53, 15, 0.25); border: 1px solid rgba(245, 158, 11, 0.65); border-radius: 14px; padding: 14px; }
     .ctv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .ctv-pill { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
     .key-box {
@@ -113,7 +105,6 @@
     .modal { width: 100%; max-width: 420px; }
     code { background: #0f1117; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #93c5fd; }
 
-    /* Admin */
     .adm-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .adm-brand { display: flex; align-items: center; gap: 10px; }
     .adm-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
@@ -142,7 +133,6 @@
 </head>
 <body>
   <div id="mainContainer" class="container">
-    <!-- USER VIEW -->
     <div id="userView" style="display:flex; flex-direction:column; gap:12px;">
       <div class="topbar">
         <div class="brand">PHAN CHÍ VỸ - Key Tự Động</div>
@@ -151,7 +141,7 @@
 
       <div id="noticeCard" class="card notice">
         <h3>⚠️ Thông báo hệ thống</h3>
-        <p>Hệ thống bán key tự động 24/7. Giá <strong>900đ/key</strong>, mua trên 10 key (từ 11 key) giảm <strong>5%</strong> (855đ/key).</p>
+        <p>Hệ thống bán key tự động 24/7. Giá <strong>700đ/key</strong>, trên 10 key giảm <strong>5%</strong> (665đ/key), trên 20 key giảm <strong>10%</strong> (630đ/key) — không giới hạn số lượng.</p>
         <div class="row">
           <button class="btn btn-dark" onclick="closeNotice(false)">Đóng</button>
           <button class="btn btn-blue" onclick="closeNotice(true)">Đóng 2h</button>
@@ -162,7 +152,7 @@
 
       <div id="authCard" class="card">
         <div style="font-weight:800; margin-bottom:10px;">⚡ PHAN CHÍ VỸ - Đăng nhập / Đăng ký</div>
-        <input id="username" class="input" type="text" placeholder="Nhập tên tài khoản (đặt tên gì cũng được)..." autocomplete="username" />
+        <input id="username" class="input" type="text" placeholder="Nhập tên tài khoản..." autocomplete="username" />
         <input id="password" class="input" type="password" placeholder="Nhập mật khẩu (ít nhất 6 ký tự)..." autocomplete="current-password" />
         <div class="row">
           <button class="btn btn-blue" onclick="auth('login')">Đăng nhập</button>
@@ -226,17 +216,17 @@
           <div class="pkg-grid">
             <div class="pkg active" onclick="selectPkg(this, 1)">
               <div class="pkg-name">Key lẻ</div>
-              <div class="pkg-price">900đ</div>
+              <div class="pkg-price">700đ</div>
               <div class="pkg-stock">Còn: <span class="stock-num">0</span> key</div>
             </div>
-            <div class="pkg" onclick="selectPkg(this, 11)">
-              <div class="pkg-name">Sỉ 11+ (-5%)</div>
-              <div class="pkg-price">855đ</div>
+            <div class="pkg" onclick="selectPkg(this, 15)">
+              <div class="pkg-name">Sỉ 11-20 (-5%)</div>
+              <div class="pkg-price">665đ</div>
               <div class="pkg-stock">Còn: <span class="stock-num">0</span> key</div>
             </div>
-            <div class="pkg" onclick="selectPkg(this, 20)">
-              <div class="pkg-name">Gói 20 (-5%)</div>
-              <div class="pkg-price">855đ</div>
+            <div class="pkg" onclick="selectPkg(this, 25)">
+              <div class="pkg-name">Sỉ 21+ (-10%)</div>
+              <div class="pkg-price">630đ</div>
               <div class="pkg-stock">Còn: <span class="stock-num">0</span> key</div>
             </div>
           </div>
@@ -250,7 +240,7 @@
 
           <div class="pay-line">
             <span id="payLabel" style="color:var(--muted);">Thanh toán: Key x 1</span>
-            <strong id="buyTotal">900đ</strong>
+            <strong id="buyTotal">700đ</strong>
           </div>
 
           <button id="buyBtn" class="btn btn-red" style="width:100%;" onclick="buyKey()">⚡ Mua Key Ngay</button>
@@ -259,13 +249,13 @@
 
         <div class="ctv-card">
           <div class="ctv-head">
-            <strong style="color:#fbbf24;">⭐ Mua Key CTV (855đ/key từ 11+)</strong>
+            <strong style="color:#fbbf24;">⭐ Mua Key CTV (giảm tới 10%)</strong>
             <span class="ctv-pill">Kho: <span class="stock-num">0</span> key</span>
           </div>
           <div style="font-size:0.8rem; color:#fde68a; margin-bottom:8px;">
-            Trên 10 key tự động giảm 5% • Thành tiền: <strong id="ctvTotal">900đ</strong>
+            &gt;10 key giảm 5% (665đ) • &gt;20 key giảm 10% (630đ) • Thành tiền: <strong id="ctvTotal">13.230đ</strong>
           </div>
-          <input id="ctvQty" class="input" type="number" min="11" value="11" oninput="updateCtvTotal()" placeholder="Nhập số lượng key CTV muốn mua..." />
+          <input id="ctvQty" class="input" type="number" min="11" value="21" oninput="updateCtvTotal()" placeholder="Nhập số lượng key CTV muốn mua..." />
           <button class="btn btn-amber" style="width:100%;" onclick="buyCtvKey()">Mua Key CTV</button>
         </div>
       </div>
@@ -284,7 +274,6 @@
       </div>
     </div>
 
-    <!-- ADMIN VIEW -->
     <div id="adminView" class="card hidden" style="border-color: rgba(239, 68, 68, 0.45);">
       <div class="adm-header">
         <div class="adm-brand">
@@ -350,8 +339,9 @@
       <div id="tab-tiers" class="hidden">
         <div class="card" style="background:var(--panel);">
           <div style="font-weight:800; margin-bottom:8px;">🏅 Cấp bậc &amp; Giảm giá</div>
-          <div class="list-item"><span>Lẻ (1 - 10 key)</span><span class="pos">900đ / key</span></div>
-          <div class="list-item"><span>Sỉ (&gt; 10 key)</span><span class="pos">-5% (855đ / key)</span></div>
+          <div class="list-item"><span>Lẻ (1 - 10 key)</span><span class="pos">700đ / key</span></div>
+          <div class="list-item"><span>Sỉ 1 (11 - 20 key)</span><span class="pos">-5% (665đ / key)</span></div>
+          <div class="list-item"><span>Sỉ 2 (&gt; 20 key, không giới hạn)</span><span class="pos">-10% (630đ / key)</span></div>
         </div>
       </div>
 
@@ -418,9 +408,7 @@
 
   <script>
     const API_BASE = "https://damp-dew-4dbbnn.phanchivy260k.workers.dev";
-    const PRICE_PER_KEY = 900;
-    const BULK_MIN_QTY = 10;
-    const BULK_DISCOUNT = 0.05;
+    const PRICE_PER_KEY = 700;
     const BOUGHT_KEY_STORAGE = "pcv_bought_keys";
 
     let adminAuth = JSON.parse(localStorage.getItem("pcv_admin_auth") || "null");
@@ -434,11 +422,12 @@
     const fmt = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
 
     function calcBuyCost(qty) {
-      const n = Math.max(1, Math.min(100, parseInt(qty || "1", 10) || 1));
-      const discounted = n > BULK_MIN_QTY;
-      const unitPrice = discounted ? Math.round(PRICE_PER_KEY * (1 - BULK_DISCOUNT)) : PRICE_PER_KEY;
-      const total = discounted ? Math.round(n * PRICE_PER_KEY * (1 - BULK_DISCOUNT)) : n * PRICE_PER_KEY;
-      return { qty: n, discounted, unitPrice, total };
+      const n = Math.max(1, parseInt(qty || "1", 10) || 1);
+      const discountRate = n > 20 ? 0.1 : (n > 10 ? 0.05 : 0);
+      const discountPct = Math.round(discountRate * 100);
+      const unitPrice = Math.round(PRICE_PER_KEY * (1 - discountRate));
+      const total = Math.round(n * PRICE_PER_KEY * (1 - discountRate));
+      return { qty: n, discounted: discountRate > 0, discountPct, unitPrice, total };
     }
 
     function showAlert(msg, type = "err") {
@@ -489,13 +478,13 @@
     function updateTotal() {
       const p = calcBuyCost(document.getElementById("buyQty").value || "1");
       document.getElementById("payLabel").textContent = p.discounted
-        ? `Thanh toán: Key x ${p.qty} (-5%, ${fmt(p.unitPrice)}/key)`
+        ? `Thanh toán: Key x ${p.qty} (-${p.discountPct}%, ${fmt(p.unitPrice)}/key)`
         : `Thanh toán: Key x ${p.qty}`;
       document.getElementById("buyTotal").textContent = fmt(p.total);
     }
 
     function updateCtvTotal() {
-      const p = calcBuyCost(document.getElementById("ctvQty").value || "11");
+      const p = calcBuyCost(document.getElementById("ctvQty").value || "21");
       document.getElementById("ctvTotal").textContent = fmt(p.total);
     }
 
@@ -650,13 +639,13 @@
           renderUser(currentUser);
         }
         renderStock(d.stock ?? 0);
-        showAlert(d.discounted ? `Mua thành công (-5%, ${fmt(d.unitPrice)}/key)!` : "Mua key thành công!", "ok");
+        showAlert(d.discounted ? `Mua thành công (-${d.discountPct ?? ""}%, ${fmt(d.unitPrice)}/key)!` : "Mua key thành công!", "ok");
       } catch (e) { showAlert("Lỗi mua key: " + e.message); }
       finally { buyingLock = false; if (btn) btn.disabled = false; }
     }
 
     function buyCtvKey() {
-      const q = Math.max(11, parseInt(document.getElementById("ctvQty").value || "11", 10));
+      const q = Math.max(1, parseInt(document.getElementById("ctvQty").value || "21", 10));
       buyKey(q);
     }
 
